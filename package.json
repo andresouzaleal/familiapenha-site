@@ -1,0 +1,1 @@
+{"description":"Site da Igreja Cristã da Família Penha (familiapenha.com.br)","devDependencies":{"cf":"latest"},"name":"familiapenha","private":true,"scripts":{"deploy":"cf deploy ./public","preview":"cf previews deploy ./public"},"version":"0.1.0"}
