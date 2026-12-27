@@ -389,8 +389,16 @@
     <div class="wrap">
       <p class="rotulo">Dízimos e ofertas</p>
       <h2>Generosidade que <span class="serif">constrói</span></h2>
-      <p class="intro">Você pode entregar o seu dízimo e as suas ofertas via Pix, de onde estiver. A chave Pix oficial é informada pela secretaria — peça pelo WhatsApp e confira sempre o nome da igreja antes de confirmar o envio.</p>
-      <a class="btn btn-preto" href="https://wa.me/551127916939?text=Ol%C3%A1!%20Pode%20me%20passar%20a%20chave%20Pix%20oficial%20da%20igreja%20para%20d%C3%ADzimos%20e%20ofertas%3F" target="_blank" rel="noopener">Pedir a chave Pix no WhatsApp</a>
+      <p class="intro">Você pode entregar o seu dízimo e as suas ofertas via Pix, de onde estiver. Aponte a câmera do seu banco para o QR Code ou copie a chave — e confira sempre o nome da igreja antes de confirmar o envio.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:26px">
+        <img src="pix-qrcode.svg" alt="QR Code Pix da Igreja Cristã da Família Penha" width="220" height="220" style="border:1px solid var(--linha);border-radius:18px;background:#fff">
+        <div>
+          <p style="margin:0 0 6px;color:var(--cinza);font-size:.94rem">Chave Pix (CNPJ)</p>
+          <p style="margin:0 0 16px;font-size:1.35rem;font-weight:800;letter-spacing:.01em">05.151.087/0001-11</p>
+          <button class="btn btn-preto" type="button" id="copiarPix">Copiar código Pix</button>
+          <p class="form-msg" id="pixMsg" role="status" style="color:var(--cinza)">Código copiado. É só colar no app do seu banco.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -459,6 +467,14 @@
       menu.classList.remove('aberto');
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.textContent = 'Menu';
+    }
+  });
+  document.getElementById('copiarPix').addEventListener('click', function () {
+    var codigo = '00020126360014br.gov.bcb.pix0114051510870001115204000053039865802BR5925IGREJA CRISTA FAMILIA PEN6009SAO PAULO62160512FAMILIAPENHA6304C9DE';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(codigo).then(function () {
+        document.getElementById('pixMsg').classList.add('visivel');
+      });
     }
   });
   document.getElementById('formOracao').addEventListener('submit', function (e) {
